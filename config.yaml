@@ -1,0 +1,85 @@
+location:
+  name: "Peraia"
+  lat: 40.505
+  lon: 22.926
+  tz: "Europe/Athens"
+
+forecast:
+  days: 7
+  hourly_vars:
+    - temperature_2m
+    - dewpoint_2m
+    - precipitation
+    - snowfall
+    - precipitation_probability
+    - cloudcover
+    - windspeed_10m
+    - winddirection_10m
+    - temperature_850hPa
+  models:
+    ecmwf:
+      base: "https://api.open-meteo.com/v1/ecmwf"
+    icon:
+      base: "https://api.open-meteo.com/v1/dwd-icon"
+    gfs:
+      base: "https://api.open-meteo.com/v1/gfs"
+
+blending:
+  precipitation:
+    h0_48: {icon: 0.6, ecmwf: 0.3, gfs: 0.1}
+    h48_120: {icon: 0.4, ecmwf: 0.5, gfs: 0.1}
+    h120p: {icon: 0.2, ecmwf: 0.4, gfs: 0.4}
+  windspeed_10m:
+    h0_48: {icon: 0.5, ecmwf: 0.4, gfs: 0.1}
+    h48_120: {icon: 0.3, ecmwf: 0.5, gfs: 0.2}
+    h120p: {icon: 0.2, ecmwf: 0.6, gfs: 0.2}
+  temperature_850hPa:
+    all: {ecmwf: 0.7, icon: 0.2, gfs: 0.1}
+  temperature_2m:
+    h0_72: {ecmwf: 0.5, icon: 0.4, gfs: 0.1}
+    h72p: {ecmwf: 0.6, icon: 0.2, gfs: 0.2}
+  dewpoint_2m:
+    all: {ecmwf: 0.5, icon: 0.4, gfs: 0.1}
+  winddirection_10m:
+    all: {icon: 0.4, ecmwf: 0.5, gfs: 0.1}
+  cloudcover:
+    all: {ecmwf: 0.5, icon: 0.4, gfs: 0.1}
+  snow_signal:
+    t2m:
+      le_0: 40
+      le_1: 30
+      le_2: 15
+    t850:
+      le_-10: 30
+      le_-6: 20
+      le_-3: 10
+    precip:
+      ge_1_0: 20
+      ge_0_2: 10
+    dew_spread:
+      le_1: 10
+      le_2: 5
+      ge_4: -5
+    wind_bonus:
+      dir_n_sector: [320, 40]
+      speed_min: 3
+      speed_max: 8
+      bonus: 5
+    wind_penalty_e:
+      dir_e_sector: [90, 150]
+      penalty: -5
+    thresholds:
+      snow_prob: 60
+      sleet_prob: 35
+
+maps:
+  enabled: true
+  grid:
+    half_span_deg: 0.12
+    step_deg: 0.04
+    hours_offsets: [0, 6, 12]
+  map_model: "icon"
+
+output:
+  keep_only_latest: true
+
